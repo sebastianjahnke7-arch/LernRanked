@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lern-Ranked</title>
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lern-Ranked">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="sprite" aria-hidden="true"><svg width="0" height="0" focusable="false"><defs id="spriteDefs"></defs></svg></div>
+
+<div class="app">
+  <header class="top">
+    <div><div class="date" id="todayTxt"></div><h1 id="viewTitle">Heute</h1></div>
+    <div class="acts">
+      <button class="iconbtn" id="syncBtn" type="button" aria-label="Sync-Status"></button>
+      <button class="iconbtn" id="settingsBtn" type="button" aria-label="Einstellungen"></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="view" id="v-heute" data-title="Heute" aria-labelledby="viewTitle">
+      <div class="banner" id="banner" hidden></div>
+      <div class="hero">
+        <article class="card rank">
+          <div class="medal" id="emblem" aria-hidden="true"></div>
+          <div>
+            <div class="label">Dein Rang aus den letzten 7 Tagen</div>
+            <div class="rname" id="rankName">Eisen IV</div>
+            <div class="lp"><span id="rankLp">0</span> LP</div>
+            <div class="meter" aria-hidden="true"><i id="barFill"></i></div>
+            <div class="nexttxt" id="nextTxt"></div>
+            <div class="pills" id="chips"></div>
+          </div>
+        </article>
+        <article class="card entry" aria-labelledby="h-entry">
+          <h2 id="h-entry">Tag eintragen</h2>
+          <div id="entryInline"></div>
+        </article>
+      </div>
+      <div class="stats" id="stats"></div>
+      <article class="card">
+        <div class="head">
+          <div><h2>Diese Woche</h2><p id="stripCap">Jeder Lerntag pflanzt einen Baum.</p></div>
+          <button class="link" type="button" data-go="wald">Ganzer Wald ›</button>
+        </div>
+        <div class="fig strip" id="stripForest"></div>
+      </article>
+      <article class="card">
+        <div class="head">
+          <div><h2>Als Nächstes</h2><p>Erfolge, die du bald freischaltest</p></div>
+          <button class="link" type="button" data-go="erfolge">Alle Erfolge ›</button>
+        </div>
+        <div class="nextach" id="nextAch"></div>
+      </article>
+    </section>
+
+    <section class="view" id="v-wald" data-title="Lernwald" aria-labelledby="viewTitle">
+      <article class="card">
+        <div class="head">
+          <div><h2 id="forestTitle">Dein Lernwald</h2><p>Tippe auf einen Baum, um den Tag zu bearbeiten.</p></div>
+          <div class="segs">
+            <div class="seg" role="group" aria-label="Ausschnitt" id="forestModes">
+              <button type="button" data-m="weeks" aria-pressed="true">6 Wochen</button>
+              <button type="button" data-m="year" aria-pressed="false">1 Jahr</button>
+            </div>
+            <div class="seg" role="group" aria-label="Jahreszeit" id="seasonModes"></div>
+          </div>
+        </div>
+        <div class="fig big" id="bigForest"></div>
+        <div class="foot">
+          <div class="cap" id="forestCap"></div>
+          <div class="stages" id="stages"></div>
+        </div>
+        <div class="unl"><span class="label">Landschaft nach Rang</span><div class="pills" id="unlocks"></div></div>
+      </article>
+    </section>
+
+    <section class="view" id="v-erfolge" data-title="Erfolge" aria-labelledby="viewTitle">
+      <div class="trio" id="trio"></div>
+      <article class="card"><div id="achList"></div></article>
+      <article class="card" aria-labelledby="h-seasons">
+        <div class="head"><div><h2 id="h-seasons">Saisons</h2><p>Jeder Kalendermonat ist eine Saison. Sie zählt deinen Wochenschnitt.</p></div></div>
+        <div class="season-cur" id="seasonCur"></div>
+        <div class="season-past" id="seasonPast"></div>
+        <p class="note" id="seasonNote"></p>
+      </article>
+    </section>
+
+    <section class="view" id="v-statistik" data-title="Statistik" aria-labelledby="viewTitle">
+      <article class="card" aria-labelledby="h-chart">
+        <div class="head">
+          <div><h2 id="h-chart">Verlauf</h2><p>Blöcke in den jeweils letzten 7 Tagen</p></div>
+          <div class="seg" role="group" aria-label="Zeitraum" id="ranges">
+            <button type="button" data-r="28" aria-pressed="true">4 Wo.</button>
+            <button type="button" data-r="91" aria-pressed="false">3 Mon.</button>
+            <button type="button" data-r="182" aria-pressed="false">6 Mon.</button>
+            <button type="button" data-r="365" aria-pressed="false">1 Jahr</button>
+          </div>
+        </div>
+        <div class="chart" id="chart"></div>
+      </article>
+      <article class="card" aria-labelledby="h-cal">
+        <div class="head"><div><h2 id="h-cal">Kalender</h2><p>Die letzten 12 Monate</p></div></div>
+        <div class="calwrap" id="calWrap"></div>
+        <div class="legend" id="calLegend"></div>
+      </article>
+      <div class="split">
+        <article class="card" aria-labelledby="h-days">
+          <div class="head"><div><h2 id="h-days">Letzte 14 Tage</h2><p>Tippen zum Bearbeiten</p></div></div>
+          <div class="list" id="days"></div>
+        </article>
+        <article class="card" aria-labelledby="h-ladder">
+          <div class="head"><div><h2 id="h-ladder">Rangtabelle</h2><p>Blöcke in 7 Tagen</p></div></div>
+          <table>
+            <thead><tr><th>Rang</th><th class="num">Blöcke</th><th class="num">Stunden</th></tr></thead>
+            <tbody id="ladder"></tbody>
+          </table>
+          <p class="note">Dein Wochenziel von 20–30 Blöcken heißt Smaragd bis Diamant. In der Prüfungsphase mit 40–50 Blöcken landest du bei Großmeister und Herausforderer.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="tabbar" id="tabbar" aria-label="Bereiche">
+  <button type="button" data-v="heute"><span data-i="today"></span>Heute</button>
+  <button type="button" data-v="wald"><span data-i="tree"></span>Wald</button>
+  <button type="button" data-v="erfolge"><span data-i="trophy"></span>Erfolge</button>
+  <button type="button" data-v="statistik"><span data-i="chart"></span>Statistik</button>
+</nav>
+
+<div class="sheet" id="sheet" hidden><div class="bd" data-close></div><div class="pn" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="grab"></div><div id="sheetBody"></div></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="ceremony" id="ceremony" hidden></div>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<div class="login" id="login" hidden>
+  <form class="box" id="loginForm" novalidate>
+    <div id="loginMedal"></div>
+    <h1>Lern-Ranked</h1>
+    <p>Melde dich an, damit deine Lernzeit auf PC und iPad gleich ist.</p>
+    <label class="field"><span>E-Mail</span><input id="lEmail" type="email" autocomplete="username" required></label>
+    <label class="field"><span>Passwort</span><input id="lPass" type="password" autocomplete="current-password" minlength="6" required></label>
+    <button class="save" type="submit" id="lSubmit">Anmelden</button>
+    <div class="alt"><button type="button" id="lToggle">Neues Konto erstellen</button><button type="button" id="lReset">Passwort vergessen</button></div>
+    <div class="err" id="lErr" role="alert"></div>
+  </form>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
